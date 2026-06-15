@@ -13,9 +13,29 @@ void del(string key){                 //function to delete the data.
     store.erase(key);
 }
 int main(){
-    set("name", "John");
-    cout << get("name") << endl; // Output: John
-    del("name");
-    cout << get("name") << endl; // Output: NULL    
+   string command,key,value;
+   while(true){
+    cin>>command;
+    if(command=="SET"){
+        cin>>key>>value;
+        set(key,value);
+        cout<<"OK"<<endl;
+    }else if(command=="GET"){
+        cin>>key;
+        cout<<get(key)<<endl;   
+    }
+    else if(command=="DEL"){
+        cin>>key;
+        del(key);
+        cout<<"DELETED"<<endl;
+   }
+   else if(command=="EXIT"){
+        break;
+   }
+   else{
+    cout<<"UNKNOWN COMMAND"<<endl;
+   }
+}
+   
     return 0;
 }
